@@ -1,90 +1,56 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FaEnvelope, FaLinkedin, FaGithub, FaInstagram, FaDownload } from "react-icons/fa";
+import { collaborationTopics, contact } from "../data/portfolio";
 
-import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+const CollaborationSection = () => (
+  <section className="collaboration-section section-wrap" id="collaborate" aria-labelledby="collaborate-title">
+    <div className="collaboration-mark" aria-hidden="true">↗</div>
+    <p className="eyebrow">Good work is better together <span className="section-index">/ 06</span></p>
+    <h2 id="collaborate-title">
+      Have a problem worth<br /><em>building around?</em>
+    </h2>
+    <p className="collaboration-copy">
+      I enjoy working with curious people on meaningful technical problems—from
+      AI workflows and backend systems to products built from scratch.
+    </p>
+    <ul className="collaboration-topics">
+      {collaborationTopics.map((topic) => <li key={topic}>{topic}</li>)}
+    </ul>
+    <a className="button button-primary collaboration-button" href={`mailto:${contact.email}?subject=Let%E2%80%99s%20build%20something`}>
+      Discuss a project <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+);
 
-const Contact = () => {
-  const downloadResume = () => {
-    // Create a simple resume download
-    const resumeContent = "tharun_chava_resume.pdf";
-
-    const blob = new Blob([resumeContent], { type: 'application/pdf' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'Tharun_Chava_Resume.pdf';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.URL.revokeObjectURL(url);
-  };
-  return (
-    <div className='xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden'>
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-
-        <div className='mt-12 flex flex-col gap-6 text-white text-lg'>
-          <button
-            onClick={downloadResume}
-            className='flex items-center gap-3 hover:text-primary transition-colors duration-300 bg-tertiary p-4 rounded-lg hover:bg-[#915EFF]/20'
-          >
-            <FaDownload size={20} /> Download Resume
-          </button>
-
-          <a
-            href='mailto:tharunchava067@gmail.com'
-            className='flex items-center gap-3 hover:text-primary transition-colors duration-300'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <FaEnvelope size={20} /> tharunchava067@gmail.com
-          </a>
-
-          <a
-            href='https://www.linkedin.com/in/tharun-chava-77a57930a/'
-            className='flex items-center gap-3 hover:text-primary transition-colors duration-300'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <FaLinkedin size={20} /> linkedin.com/in/tharun-chava-77a57930a
-          </a>
-
-          <a
-            href='https://github.com/tharun067'
-            className='flex items-center gap-3 hover:text-primary transition-colors duration-300'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <FaGithub size={20} /> github.com/tharun067
-          </a>
-
-          <a
-            href='https://instagram.com/tharunchowdary_06/'
-            className='flex items-center gap-3 hover:text-primary transition-colors duration-300'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <FaInstagram size={20} /> instagram.com/tharunchowdary_06
-          </a>
-        </div>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
+const Contact = () => (
+  <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+    <div>
+      <p className="eyebrow">Start a conversation <span className="section-index">/ 07</span></p>
+      <h2 id="contact-title">Let’s make a connection.</h2>
+      <a className="contact-email" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a className="contact-phone" href={`tel:${contact.phone.replace(/\s+/g, "")}`}>
+        {contact.phone}
+      </a>
     </div>
-  );
-};
+    <div className="contact-links" aria-label="Professional links">
+      <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+        LinkedIn <span aria-hidden="true">↗</span>
+      </a>
+      <a href={contact.github} target="_blank" rel="noopener noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a href={contact.resume} download>
+        Resume <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+);
 
-export default SectionWrapper(Contact, "contact");
+export const Footer = () => (
+  <footer className="site-footer section-wrap">
+    <a href="#top" className="footer-brand">Tharun Chava <span aria-hidden="true">↑</span></a>
+    <span>AI systems · software engineering</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+);
+
+export { CollaborationSection };
+export default Contact;

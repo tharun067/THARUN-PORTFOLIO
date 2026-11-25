@@ -1,53 +1,46 @@
-import { BrowserRouter } from "react-router-dom";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
-import { 
-  About, 
-  Contact, 
-  Experience, 
-  Feedbacks, 
-  Hero, 
-  Navbar, 
-  Tech, 
-  Works, 
-  StarsCanvas,
-  ImageGallery,
-  Skills,
-  ScrollProgress,
-  BackToTop,
-  LoadingScreen
-} from "./components";
+import Contact, { CollaborationSection, Footer } from "./components/Contact";
+import Hero from "./components/Hero";
+import PortfolioNavigator from "./components/PortfolioNavigator";
+import {
+  AboutSection,
+  ApproachSection,
+  CapabilitiesSection,
+  EducationSection,
+  JourneySection,
+} from "./components/ProfileSections";
+import ProjectShowcase from "./components/ProjectShowcase";
+import SiteHeader from "./components/SiteHeader";
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  if (isLoading) {
-    return <LoadingScreen onLoadingComplete={() => setIsLoading(false)} />;
-  }
+  const [navigatorOpen, setNavigatorOpen] = useState(false);
+  const openNavigator = useCallback(() => setNavigatorOpen(true), []);
+  const closeNavigator = useCallback(() => setNavigatorOpen(false), []);
 
   return (
-    <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
-        <ScrollProgress />
-        <div className='bg-hero-pattern bg-cover bg-no-repeat bg-center'>
-          <Navbar />
-          <Hero />
-        </div>
-        <About />
-        <Skills />
-        <Experience />
-        <Tech />
-        <Works />
-        <ImageGallery />
-        <Feedbacks />
-        <div className='relative z-0'>
-          <Contact />
-          <StarsCanvas />
-        </div>
-        <BackToTop />
-      </div>
-    </BrowserRouter>
+    <div className="site-shell" id="top">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <SiteHeader onOpenNavigator={openNavigator} />
+      <main id="main-content">
+        <Hero />
+        <AboutSection />
+        <ProjectShowcase />
+        <ApproachSection />
+        <CapabilitiesSection />
+        <JourneySection />
+        <EducationSection />
+        <CollaborationSection />
+        <Contact />
+      </main>
+      <Footer />
+      <button className="navigator-launcher" type="button" onClick={openNavigator}>
+        <span className="launcher-mark" aria-hidden="true">↗</span>
+        <span>Ask about my work</span>
+      </button>
+      <PortfolioNavigator open={navigatorOpen} onClose={closeNavigator} />
+    </div>
   );
-}
+};
 
 export default App;

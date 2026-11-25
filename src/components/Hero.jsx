@@ -1,89 +1,70 @@
-import { motion } from "framer-motion";
+import { contact } from "../data/portfolio";
 
-import { styles } from "../styles";
-
-const Hero = () => {
-  return (
-    <section className={`relative w-full h-screen mx-auto`}>
-      <div
-        className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-12`}
-      >
-        <div className='flex flex-row lg:flex-col items-center lg:items-start gap-5'>
-          <div className='flex flex-col justify-center items-center mt-5'>
-            <div className='w-5 h-5 rounded-full bg-[#915EFF]' />
-            <div className='w-1 sm:h-80 h-40 violet-gradient' />
-          </div>
-
-          <div className='lg:hidden'>
-            <motion.div
-              animate={{
-                y: [0, -20, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-            >
-              <img
-                src="/IMG-20250802-WA0064.jpg"
-                alt="Tharun Profile"
-                className='w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-[#915EFF] shadow-2xl'
-              />
-            </motion.div>
-          </div>
-        </div>
-
-        <div className='flex-1 text-center lg:text-left'>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className='text-[#915EFF]'>Tharun</span>
-          </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            AI & ML engineer building user-centered interfaces, web applications,
-            <br className='sm:block hidden' />
-            backend systems and LLM-powered AI agents.
-          </p>
-        </div>
-
-        <div className='hidden lg:block'>
-          <motion.div
-            animate={{
-              y: [0, -20, 0],
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              repeatType: "loop",
-            }}
-          >
-            <img
-              src="/IMG-20250802-WA0064.jpg"
-              alt="Tharun Profile"
-              className='w-64 h-64 xl:w-80 xl:h-80 rounded-full object-cover border-4 border-[#915EFF] shadow-2xl'
-            />
-          </motion.div>
-        </div>
+const SystemSketch = () => (
+  <figure className="system-sketch">
+    <div className="sketch-heading">
+      <span className="eyebrow">A connected way of thinking</span>
+      <span className="sketch-index">SYS / 01</span>
+    </div>
+    <div className="system-flow" aria-label="Inputs connect through intelligence and services to useful products">
+      <div className="system-node">
+        <span className="node-index">01</span>
+        <strong>Data</strong>
+        <small>Documents · signals</small>
       </div>
+      <span className="flow-line" aria-hidden="true" />
+      <div className="system-node node-emphasis">
+        <span className="node-index">02</span>
+        <strong>Intelligence</strong>
+        <small>Retrieval · agents</small>
+      </div>
+      <span className="flow-line" aria-hidden="true" />
+      <div className="system-node">
+        <span className="node-index">03</span>
+        <strong>Software</strong>
+        <small>APIs · interfaces</small>
+      </div>
+    </div>
+    <figcaption className="sketch-caption">
+      The interesting work happens where the pieces connect.
+    </figcaption>
+  </figure>
+);
 
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
-        <a href='#about'>
-          <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className='w-3 h-3 rounded-full bg-secondary mb-1'
-            />
-          </div>
+const Hero = () => (
+  <section className="hero-section section-wrap" aria-labelledby="hero-title">
+    <div className="hero-copy">
+      <p className="eyebrow hero-kicker">
+        <span className="status-dot" aria-hidden="true" />
+        Software engineering · AI systems
+      </p>
+      <h1 id="hero-title">
+        I connect AI, data, and software into <em>systems people can use.</em>
+      </h1>
+      <p className="hero-description">
+        I’m Tharun Chava. I build applications and workflows that bring models,
+        APIs, data, and interfaces together.
+      </p>
+      <p className="role-line">
+        <span className="role-mark" aria-hidden="true">↳</span>
+        System Engineer at TCS <span className="role-divider">/</span> Joined November 2026
+      </p>
+      <div className="hero-actions">
+        <a className="button button-primary" href="#projects">
+          Explore selected work <span aria-hidden="true">↓</span>
         </a>
+        <a className="button button-quiet" href={contact.resume} download>
+          View resume <span aria-hidden="true">↗</span>
+        </a>
+        <a className="text-link hero-contact-link" href="#contact">Discuss a project</a>
       </div>
-    </section>
-  );
-};
+    </div>
+    <SystemSketch />
+    <a className="hero-scroll" href="#projects" aria-label="Scroll to selected projects">
+      <span className="scroll-rule" aria-hidden="true" />
+      Scroll to explore
+    </a>
+  </section>
+);
 
 export default Hero;
