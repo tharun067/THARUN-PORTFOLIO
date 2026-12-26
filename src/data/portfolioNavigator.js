@@ -1,5 +1,6 @@
 import {
   capabilityGroups,
+  certifications,
   contact,
   education,
   engineeringApproach,
@@ -22,8 +23,22 @@ export function answerPortfolioQuestion(question) {
 
   if (!text) {
     return {
-      text: "Try asking about a project, technologies, the engineering approach, professional experience, education, or collaboration.",
+      text: "Try asking about a project, technologies, certifications, the engineering approach, professional experience, education, or collaboration.",
       links: [],
+    };
+  }
+
+  if (containsAny(text, ["certification", "certificate", "credentials", "credly", "claude certified", "anthropic"])) {
+    return {
+      text: `Tharun has earned these Anthropic certifications: ${certifications.map(({ title }) => title).join(", ")}. You can verify each certificate on Credly.`,
+      links: [
+        ...certifications.map(({ title, verificationUrl }) => ({
+          label: `Verify ${title}`,
+          href: verificationUrl,
+          external: true,
+        })),
+        { label: "View all certifications", href: "#certifications" },
+      ],
     };
   }
 

@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 
+import Certifications from "./components/Certifications";
 import Contact, { CollaborationSection, Footer } from "./components/Contact";
 import Hero from "./components/Hero";
 import PortfolioNavigator from "./components/PortfolioNavigator";
@@ -30,6 +31,7 @@ const App = () => {
         <CapabilitiesSection />
         <JourneySection />
         <EducationSection />
+        <Certifications />
         <CollaborationSection />
         <Contact />
       </main>

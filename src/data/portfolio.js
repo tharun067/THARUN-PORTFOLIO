@@ -187,6 +187,33 @@ export const education = [
   },
 ];
 
+export const certifications = [
+  {
+    id: "claude-certified-associate",
+    title: "Claude Certified Associate",
+    issuer: "Anthropic",
+    verificationUrl: "https://www.credly.com/badges/8c64b8d5-226b-4156-b698-e6eb8b56ed19/public_url",
+  },
+  {
+    id: "claude-certified-developer-foundation",
+    title: "Claude Certified Developer – Foundation",
+    issuer: "Anthropic",
+    verificationUrl: "https://www.credly.com/badges/b1828a51-68e0-4327-abbc-9ed5aacf3088/public_url",
+  },
+  {
+    id: "claude-certified-developer-professional",
+    title: "Claude Certified Developer – Professional",
+    issuer: "Anthropic",
+    verificationUrl: "https://www.credly.com/badges/9ddd7e2b-1e1a-4559-b02c-3463795afbc6/public_url",
+  },
+  {
+    id: "claude-certified-architect-foundation",
+    title: "Claude Certified Architect – Foundation",
+    issuer: "Anthropic",
+    verificationUrl: "https://www.credly.com/badges/af1bd707-a870-42b6-a61c-5f4a11a2a39a/public_url",
+  },
+];
+
 export const collaborationTopics = [
   "AI and ML applications",
   "Generative AI and agents",

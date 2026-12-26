@@ -1001,6 +1001,78 @@ button {
   text-align: right;
 }
 
+.certification-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.certification-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.certification-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(159 227 189 / 55%);
+}
+
+.certification-image {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  padding: 12px;
+  background: var(--surface-raised);
+}
+
+.certification-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.certification-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 18px;
+}
+
+.certification-details h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.certification-details p {
+  margin: 7px 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.certification-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+
+.certification-verify:hover {
+  color: var(--text);
+}
+
 .collaboration-section {
   position: relative;
   padding-block: clamp(72px, 10vw, 128px);
@@ -1415,6 +1487,10 @@ button {
 }
 
 @media (max-width: 980px) {
+  .certification-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .hero-section {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
     gap: 38px;
@@ -1610,6 +1686,10 @@ button {
   .section-wrap,
   .header-inner {
     width: min(100% - 36px, var(--page-width));
+  }
+
+  .certification-grid {
+    grid-template-columns: 1fr;
   }
 
   .header-inner {
